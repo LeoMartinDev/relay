@@ -1,0 +1,3 @@
+# Working copy: 12 months of bodies, attachments on demand
+
+The v1 Working copy is SQLite in the Rust Core (not the webview). Desktop and mobile use the same rule: metadata plus bodies for the last 12 months of every folder/label Relay syncs for an Account. Attachments download when opened, then stay cached. Opening an older Message while online adds it to the copy. Cleanup is a disk cap plus LRU on overflow only (attachments first, then those out-of-window bodies); the current 12-month set is not evicted. Encryption at rest is the OS disk, not SQLCipher. Credentials never live in this store. Detail: [Ce que contient la copie locale de travail](https://github.com/LeoMartinDev/relay/issues/6).
